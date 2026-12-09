@@ -201,15 +201,29 @@
   }
 
   tr.urun-grup-baslangic td {
-    border-top: 1.5px solid #b8860b;
+    border-top: 2px solid #b8860b;
   }
   tr.grup-tek td.urun-ad,
-  tr.grup-tek td.pay-bedel {
-    background: rgba(255, 253, 248, 0.94);
+  tr.grup-tek td.pay-bedel,
+  tr.grup-tek td.pay-bos {
+    background: rgba(255, 253, 249, 0.94);
   }
   tr.grup-cift td.urun-ad,
-  tr.grup-cift td.pay-bedel {
-    background: rgba(245, 234, 215, 0.82);
+  tr.grup-cift td.pay-bedel,
+  tr.grup-cift td.pay-bos {
+    background: rgba(244, 232, 210, 0.90);
+  }
+  tr.grup-tek td.pay-bedel strong {
+    color: #132642;
+  }
+  tr.grup-cift td.pay-bedel strong {
+    color: #7c1d24;
+  }
+  tr.grup-tek td.pay-bos {
+    color: rgba(20, 41, 71, 0.50);
+  }
+  tr.grup-cift td.pay-bos {
+    color: rgba(124, 29, 36, 0.52);
   }
 
   tr.bolum-ayirici td {
@@ -264,15 +278,13 @@
     font-variant-numeric: tabular-nums;
   }
   .pay-dolu {
-    background: #e6f7ed;
-    color: #14532d;
+    background: #dcfce7 !important;
+    color: #14532d !important;
     font-weight: 700;
-    box-shadow: inset 0 0 0 1px #86efac;
+    box-shadow: inset 0 0 0 1.5px #4ade80;
   }
   .pay-bos {
-    background: rgba(255, 253, 249, 0.72);
-    color: #9c8b73;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 10.5px;
   }
   .pay-pasif {
