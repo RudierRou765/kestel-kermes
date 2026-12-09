@@ -436,7 +436,6 @@
   const SHEET_ID = "1wgdhtQlxnldT_9PI_Ew7pMNTBYlyUue51F2AW_2uHw0";
   const SHEET_NAME = "Kermes Bağış Takibi";
   const EXPORT_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
-  const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7xjAAuhG2nMgrfVQPUTHodA1pCz9ezNYsEWKawVdxcj4PP8g4-XLFax2VVTc2GaQkrPs4PLUelBHm/pub?gid=0&single=true&output=csv";
 
   let sonUrunler = [];
 
@@ -551,11 +550,34 @@
     });
   }
 
+  function ustBilgiGuncelle(satirlar) {
+    const baslikIdx = satirlar.findIndex(r => r && r[0] && r[0].toLowerCase().includes("ürün"));
+    if (baslikIdx <= 0) return;
+    const ustMetin = satirlar.slice(0, baslikIdx).flat().filter(Boolean).join(" ");
+    const hadisEslesme = ustMetin.match(/[“"]([^”"]+)[”"]\s*(\([^)]+\))?/);
+    if (hadisEslesme) {
+      const hadisEl = document.querySelector(".hadis");
+      if (hadisEl) {
+        hadisEl.textContent = `“${hadisEslesme[1].trim()}”` + (hadisEslesme[2] ? ` ${hadisEslesme[2].trim()}` : "");
+      }
+    }
+    const telEslesme = ustMetin.match(/0\s*5\d{2}\s*\d{3}\s*\d{2}\s*\d{2}/);
+    if (telEslesme) {
+      const telGorunen = telEslesme[0].replace(/\s+/g, " ").trim();
+      const telRakam = telGorunen.replace(/\s+/g, "");
+      const telLink = document.querySelector(".alt-tel a");
+      if (telLink) {
+        telLink.textContent = telGorunen;
+        telLink.href = "tel:" + telRakam;
+      }
+    }
+  }
+
   function urunleriAyristir(satirlar) {
     const baslikIdx = satirlar.findIndex(r => r && r[0] && r[0].toLowerCase().includes("ürün"));
     if (baslikIdx === -1) return [];
 
-    const urunler = [];
+    const ogeler = [];
     let aktifUrun = null;
 
     for (let i = baslikIdx + 1; i < satirlar.length; i++) {
@@ -567,10 +589,13 @@
       const colC = (r[2] || "").trim();
       const colD = (r[3] || "").trim();
       const colAUpper = colA.toUpperCase();
+      const payHucreleri = [0, 1, 2, 3, 4].map(idx => (r[6 + idx] || "").trim());
 
       if (colAUpper.includes("TOPLAM") || colA.startsWith("💡")) break;
 
-      if ((colAUpper.includes("AÇIK DESTEK") || colAUpper.includes("BÖLÜM")) && !colD) {
+      // Bölüm ayırıcı satır: A sütununda başlık var ama B, C, D ve bağışçı kutuları boş
+      if (colA && !colB && !colC && !colD && payHucreleri.every(c => c === "")) {
+        ogeler.push({ tip: "ayirici", metin: colA });
         aktifUrun = null;
         continue;
       }
@@ -579,8 +604,6 @@
       if (!colA && (gLower.includes("1. pay") || gLower.includes("1. kutu"))) continue;
       if (!colA && !aktifUrun) continue;
 
-      const payHucreleri = [0, 1, 2, 3, 4].map(idx => (r[6 + idx] || "").trim());
-
       if (colA) {
         const acikMod = colC.toLowerCase().includes("açık") || colB.toLowerCase().includes("açık");
         if (acikMod) {
@@ -588,6 +611,7 @@
           const acikAdetEslesme = colC.match(/\d+/);
           const acikHedefKutu = acikAdetEslesme ? Math.max(10, parseInt(acikAdetEslesme[0], 10)) : 10;
           aktifUrun = {
+            tip: "urun",
             ad: colA,
             acikMod: true,
             birim: birimBelirle(colA),
@@ -602,6 +626,7 @@
           const payBedeli = turkceSayiCoz(colD) || (toplamBedel / paySayisi);
           const tamKurban = colA.toLowerCase().includes("kurban") && payBedeli >= 10000;
           aktifUrun = {
+            tip: "urun",
             ad: colA,
             acikMod: false,
             birim: tamKurban ? "Kurban" : "Hisse",
@@ -611,7 +636,7 @@
             hamSatirlar: [payHucreleri]
           };
         }
-        urunler.push(aktifUrun);
+        ogeler.push(aktifUrun);
       } else if (aktifUrun) {
         if (aktifUrun.acikMod) {
           const minSatir = Math.max(2, Math.ceil(aktifUrun.paySayisi / 5));
@@ -627,7 +652,8 @@
       }
     }
 
-    for (const u of urunler) {
+    for (const u of ogeler) {
+      if (u.tip === "ayirici") continue;
       if (u.acikMod) {
         const minSatir = Math.max(2, Math.ceil(u.paySayisi / 5));
         while (u.hamSatirlar.length < minSatir) {
@@ -693,26 +719,28 @@
       }
     }
 
-    return urunler;
+    return ogeler;
   }
 
-  function tabloyuCiz(urunler) {
+  function tabloyuCiz(ogeler) {
     const govde = document.getElementById("tablo-govde");
     govde.innerHTML = "";
 
-    let acikBolumCizildi = false;
+    let urunSira = 0;
 
-    urunler.forEach((u, uIdx) => {
-      if (u.acikMod && !acikBolumCizildi) {
-        acikBolumCizildi = true;
+    ogeler.forEach(item => {
+      if (item.tip === "ayirici") {
         const trDiv = document.createElement("tr");
         trDiv.className = "bolum-ayirici";
-        trDiv.innerHTML = `<td colspan="7">ADET / ÇUVAL BAZLI AÇIK DESTEKLER (Vermek İstediğiniz Kadar)</td>`;
+        trDiv.innerHTML = `<td colspan="7">${kacisHtml(item.metin)}</td>`;
         govde.appendChild(trDiv);
+        return;
       }
 
+      const u = item;
       const satirSayisi = u.satirlar.length;
-      const grupSinifi = (uIdx % 2 === 0) ? "grup-tek" : "grup-cift";
+      const grupSinifi = (urunSira % 2 === 0) ? "grup-tek" : "grup-cift";
+      urunSira++;
 
       u.satirlar.forEach((satir, sIdx) => {
         const tr = document.createElement("tr");
@@ -757,7 +785,7 @@
       });
     });
 
-    sonUrunler = urunler;
+    sonUrunler = ogeler.filter(x => x.tip !== "ayirici");
   }
 
   function kacisHtml(str) {
@@ -776,18 +804,15 @@
         try {
           sonuc = await fetchCsvFromUrl(EXPORT_CSV_URL, "Canlı CSV");
         } catch (csvErr) {
-          try {
-            sonuc = await fetchCsvFromUrl(PUB_CSV_URL, "Yayınlı CSV");
-          } catch (pubErr) {
-            sonuc = await fetchGvizJsonp();
-          }
+          sonuc = await fetchGvizJsonp();
         }
       }
 
-      const urunler = urunleriAyristir(sonuc.satirlar);
-      if (!urunler.length) throw new Error("Tablo satırları bulunamadı");
+      const ogeler = urunleriAyristir(sonuc.satirlar);
+      if (!ogeler.some(x => x.tip !== "ayirici")) throw new Error("Tablo satırları bulunamadı");
 
-      tabloyuCiz(urunler);
+      ustBilgiGuncelle(sonuc.satirlar);
+      tabloyuCiz(ogeler);
       const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       syncEl.textContent = `● Canlı Bağlantı Aktif (${sonuc.kaynak}) • Son Güncelleme: ${saat}`;
       if (manuel) toastGoster("Tablo başarıyla güncellendi!");
@@ -912,7 +937,7 @@
   }
 
   verileriYukle(false);
-  setInterval(() => verileriYukle(false), 60000);
+  setInterval(() => verileriYukle(false), 15000);
 </script>
 </body>
 </html>
