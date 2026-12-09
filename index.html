@@ -87,7 +87,6 @@
     overflow: hidden;
   }
 
-  /* Üst Yurt Fotoğrafı Vitrini + Başlık */
   .ust-baslik {
     text-align: center;
     background: linear-gradient(180deg, rgba(107, 21, 26, 0.88), rgba(27, 54, 93, 0.90));
@@ -133,7 +132,6 @@
     font-size: 13.5px;
   }
 
-  /* Özet KPI Kartları */
   .ozet-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -160,11 +158,11 @@
     font-size: 18px;
     color: #1b365d;
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
   }
   .ozet-kutu.vurgu-yesil strong { color: #166534; }
   .ozet-kutu.vurgu-bordo strong { color: #8b1e24; }
 
-  /* İlerleme Çubuğu */
   .ilerleme-sarici {
     background: rgba(255, 253, 248, 0.92);
     border: 1.5px solid #d4af37;
@@ -179,6 +177,8 @@
     font-weight: 700;
     color: #1b365d;
     margin-bottom: 5px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .ilerleme-ray {
     width: 100%;
@@ -195,7 +195,6 @@
     transition: width 0.5s ease;
   }
 
-  /* Ortalanmış Ana Tablo */
   .tablo-kapsayici {
     background: rgba(255, 253, 248, 0.95);
     border-radius: 13px;
@@ -229,7 +228,6 @@
     vertical-align: middle;
   }
 
-  /* Ürün Grupları Arasında Net Ayrım */
   tr.urun-grup-baslangic td {
     border-top: 2px solid #b8860b;
   }
@@ -240,6 +238,18 @@
   tr.grup-cift td.urun-ad,
   tr.grup-cift td.pay-bedel {
     background: #faf3e4;
+  }
+
+  tr.bolum-ayirici td {
+    background: linear-gradient(90deg, #1b365d, #274b80, #1b365d);
+    color: #fde68a;
+    font-weight: 800;
+    font-size: 11.5px;
+    letter-spacing: 0.6px;
+    padding: 7px 10px;
+    border-top: 2.5px solid #d4af37;
+    border-bottom: 2px solid #d4af37;
+    text-align: center;
   }
 
   .urun-ad {
@@ -259,6 +269,7 @@
   .pay-bedel {
     white-space: nowrap;
     color: #2c1810;
+    font-variant-numeric: tabular-nums;
   }
   .pay-bedel strong {
     color: #6b151a;
@@ -275,6 +286,7 @@
     word-break: break-word;
     font-size: 12px;
     padding: 6px 5px;
+    font-variant-numeric: tabular-nums;
   }
   .pay-dolu {
     background: #ecfdf5;
@@ -284,9 +296,10 @@
   }
   .pay-bos {
     background: #fffcf5;
-    color: #a89882;
+    color: #9d8d76;
     font-weight: 500;
-    font-style: italic;
+    font-size: 11.5px;
+    letter-spacing: 0.1px;
   }
   .pay-pasif {
     background: #ece8df;
@@ -303,6 +316,12 @@
   .durum-kalan {
     background: #fef3c7;
     color: #92400e;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .durum-acik {
+    background: #eff6ff;
+    color: #1e40af;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -401,15 +420,15 @@
   </div>
 
   <div class="ozet-bar">
-    <div class="ozet-kutu"><span>TOPLAM HEDEF</span><strong id="kpi-hedef">79.450 ₺</strong></div>
-    <div class="ozet-kutu vurgu-yesil"><span>TOPLANAN BEDEL</span><strong id="kpi-toplanan">0 ₺</strong></div>
-    <div class="ozet-kutu vurgu-bordo"><span>KALAN BEDEL</span><strong id="kpi-kalan">79.450 ₺</strong></div>
-    <div class="ozet-kutu"><span>TAMAMLANMA</span><strong id="kpi-oran">%0</strong></div>
+    <div class="ozet-kutu"><span>HİSSELİ HEDEF</span><strong id="kpi-hedef">222.000 ₺</strong></div>
+    <div class="ozet-kutu vurgu-yesil"><span>TOPLANAN TOPLAM</span><strong id="kpi-toplanan">0 ₺</strong></div>
+    <div class="ozet-kutu vurgu-bordo"><span>HİSSELİ KALAN</span><strong id="kpi-kalan">222.000 ₺</strong></div>
+    <div class="ozet-kutu"><span>HİSSELİ DOLULUK</span><strong id="kpi-oran">%0</strong></div>
   </div>
 
   <div class="ilerleme-sarici">
     <div class="ilerleme-ust">
-      <span id="ilerleme-metin">Pay Doluluk Durumu: 0 / 54 Pay</span>
+      <span id="ilerleme-metin">Hisseli Doluluk: 0 / 60 Hisse</span>
       <span id="ilerleme-yuzde">%0</span>
     </div>
     <div class="ilerleme-ray">
@@ -424,16 +443,16 @@
       <thead>
         <tr>
           <th rowspan="2">Ürün &amp; Miktar</th>
-          <th rowspan="2">Pay Bedeli</th>
+          <th rowspan="2">Birim / Hisse</th>
           <th rowspan="2">Durum</th>
-          <th colspan="5">Bağışçı Payları (Her Satır 5 Pay)</th>
+          <th colspan="5">Bağışçı Kutuları (Her Satır 5 Kutu)</th>
         </tr>
         <tr class="alt-baslik-satir">
-          <th>1. Pay</th>
-          <th>2. Pay</th>
-          <th>3. Pay</th>
-          <th>4. Pay</th>
-          <th>5. Pay</th>
+          <th>1. Kutu</th>
+          <th>2. Kutu</th>
+          <th>3. Kutu</th>
+          <th>4. Kutu</th>
+          <th>5. Kutu</th>
         </tr>
       </thead>
       <tbody id="tablo-govde">
@@ -455,9 +474,18 @@
   const SHEET_ID = "1wgdhtQlxnldT_9PI_Ew7pMNTBYlyUue51F2AW_2uHw0";
   const SHEET_NAME = "Kermes Bağış Takibi";
   const EXPORT_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
+  const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7xjAAuhG2nMgrfVQPUTHodA1pCz9ezNYsEWKawVdxcj4PP8g4-XLFax2VVTc2GaQkrPs4PLUelBHm/pub?gid=0&single=true&output=csv";
 
   let sonUrunler = [];
-  let sonOzet = { hedef: 0, toplanan: 0, kalan: 0, oran: 0, alinanPay: 0, toplamPay: 0 };
+  let sonOzet = {
+    hisseliHedef: 0,
+    toplamToplanan: 0,
+    hisseliKalan: 0,
+    oran: 0,
+    hisseliAlinan: 0,
+    hisseliToplamPay: 0,
+    acikAlinan: 0
+  };
 
   function toastGoster(mesaj) {
     const el = document.getElementById("toast");
@@ -467,7 +495,6 @@
     window.__toastTimer = setTimeout(() => el.classList.remove("goster"), 2800);
   }
 
-  // Türkçe sayı biçimini doğru ayrıştır ("31.750 ₺" -> 31750, "3.175 ₺" -> 3175, "1.250,50" -> 1250.5)
   function turkceSayiCoz(metin) {
     if (typeof metin === "number" && !Number.isNaN(metin)) return metin;
     if (!metin) return 0;
@@ -487,6 +514,14 @@
 
   function tlBicimle(sayi) {
     return Math.round(sayi).toLocaleString("tr-TR") + " ₺";
+  }
+
+  function birimBelirle(urunAdi) {
+    const k = urunAdi.toLowerCase();
+    if (k.includes("yumurta")) return "Baks";
+    if (k.includes("tereyağ") || k.includes("tereyag")) return "Kg";
+    if (k.includes("şeker") || k.includes("seker") || k.includes("pirinç") || k.includes("pirinc") || k.includes("un")) return "Çuval";
+    return "Adet";
   }
 
   function csvAyristir(metin) {
@@ -514,16 +549,15 @@
     return satirlar;
   }
 
-  // Yöntem 1: Doğrudan export CSV (boş satırları eksiksiz korur, HTTPS/HTTP üzerinde çalışır)
-  async function fetchExportCsv() {
-    const resp = await fetch(EXPORT_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
+  async function fetchCsvFromUrl(url, kaynakEtiketi) {
+    const sep = url.includes("?") ? "&" : "?";
+    const resp = await fetch(url + sep + "t=" + Date.now(), { cache: "no-store" });
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const metin = await resp.text();
     if (!metin || metin.trim().startsWith("<!DOCTYPE")) throw new Error("HTML döndü");
-    return { satirlar: csvAyristir(metin), kaynak: "Canlı CSV" };
+    return { satirlar: csvAyristir(metin), kaynak: kaynakEtiketi };
   }
 
-  // Yöntem 2: JSONP gviz fallback (file:// üzerinden çift tıklansa bile CORS'suz çalışır!)
   function fetchGvizJsonp() {
     return new Promise((resolve, reject) => {
       const cbName = "__kermesCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
@@ -576,77 +610,127 @@
       if (!r) continue;
 
       const colA = (r[0] || "").trim();
+      const colB = (r[1] || "").trim();
+      const colC = (r[2] || "").trim();
+      const colD = (r[3] || "").trim();
       const colAUpper = colA.toUpperCase();
 
       // Alt toplam veya bilgi notu satırına gelince dur
       if (colAUpper.includes("TOPLAM") || colA.startsWith("💡")) break;
 
-      // Alt başlık satırını ("1. Pay", "2. Pay"...) kesin olarak atla
+      // Bölüm ayırıcı satırı atla (ör. "ADET / ÇUVAL BAZLI AÇIK DESTEKLER...")
+      if ((colAUpper.includes("AÇIK DESTEK") || colAUpper.includes("BÖLÜM")) && !colD) {
+        aktifUrun = null;
+        continue;
+      }
+
+      // Alt başlık satırını ("1. Pay" / "1. Kutu") kesin olarak atla
+      const gLower = (r[6] || "").toLowerCase();
+      if (!colA && (gLower.includes("1. pay") || gLower.includes("1. kutu"))) continue;
       if (!colA && !aktifUrun) continue;
-      if (!colA && r[6] && r[6].toLowerCase().includes("1. pay")) continue;
 
       const payHucreleri = [0, 1, 2, 3, 4].map(idx => (r[6 + idx] || "").trim());
 
       if (colA) {
-        const toplamBedel = turkceSayiCoz(r[1]);
-        const paySayisi = Math.max(1, parseInt(r[2], 10) || 1);
-        const payBedeli = turkceSayiCoz(r[3]) || (toplamBedel / paySayisi);
-
-        aktifUrun = {
-          ad: colA,
-          toplamBedel: toplamBedel || (paySayisi * payBedeli),
-          paySayisi,
-          payBedeli,
-          hamSatirlar: [payHucreleri]
-        };
+        const acikMod = colC.toLowerCase().includes("açık") || colB.toLowerCase().includes("açık");
+        if (acikMod) {
+          const birimBedel = turkceSayiCoz(colD) || turkceSayiCoz(colB);
+          aktifUrun = {
+            ad: colA,
+            acikMod: true,
+            birim: birimBelirle(colA),
+            toplamBedel: 0,
+            paySayisi: 0,
+            payBedeli: birimBedel,
+            hamSatirlar: [payHucreleri]
+          };
+        } else {
+          const toplamBedel = turkceSayiCoz(colB);
+          const paySayisi = Math.max(1, parseInt(colC, 10) || 1);
+          const payBedeli = turkceSayiCoz(colD) || (toplamBedel / paySayisi);
+          aktifUrun = {
+            ad: colA,
+            acikMod: false,
+            birim: "Hisse",
+            toplamBedel: toplamBedel || (paySayisi * payBedeli),
+            paySayisi,
+            payBedeli,
+            hamSatirlar: [payHucreleri]
+          };
+        }
         urunler.push(aktifUrun);
       } else if (aktifUrun) {
-        const beklenenSatir = Math.ceil(aktifUrun.paySayisi / 5);
-        if (aktifUrun.hamSatirlar.length < beklenenSatir) {
-          aktifUrun.hamSatirlar.push(payHucreleri);
+        if (aktifUrun.acikMod) {
+          // Açık desteklerde kullanıcı ekstra satır açmışsa ve içi doluysa dahil et
+          if (payHucreleri.some(c => c !== "" && c !== "—")) {
+            aktifUrun.hamSatirlar.push(payHucreleri);
+          }
+        } else {
+          const beklenenSatir = Math.ceil(aktifUrun.paySayisi / 5);
+          if (aktifUrun.hamSatirlar.length < beklenenSatir) {
+            aktifUrun.hamSatirlar.push(payHucreleri);
+          }
         }
       }
     }
 
-    // Her ürünün satır sayısını tam Math.ceil(paySayisi / 5) olacak şekilde normalize et
     for (const u of urunler) {
-      const beklenenSatir = Math.max(1, Math.ceil(u.paySayisi / 5));
-
-      // JSONP/gviz tamamen boş ara satırları atladıysa eksiksiz geri yerleştir
-      while (u.hamSatirlar.length < beklenenSatir) {
-        const sonSatir = u.hamSatirlar[u.hamSatirlar.length - 1];
-        const sonSatirPasifIceriyor = u.hamSatirlar.length > 1 && sonSatir.some(c => c === "—");
-        if (sonSatirPasifIceriyor) {
-          u.hamSatirlar.splice(u.hamSatirlar.length - 1, 0, ["", "", "", "", ""]);
-        } else {
-          u.hamSatirlar.push(["", "", "", "", ""]);
+      if (u.acikMod) {
+        let alinanPay = 0;
+        u.satirlar = [];
+        for (let s = 0; s < Math.max(1, u.hamSatirlar.length); s++) {
+          const row = [];
+          for (let k = 0; k < 5; k++) {
+            const hamDeger = (u.hamSatirlar[s] && u.hamSatirlar[s][k]) ? u.hamSatirlar[s][k].trim() : "";
+            if (hamDeger && hamDeger !== "—" && hamDeger !== "-") {
+              alinanPay++;
+              row.push({ tip: "dolu", metin: hamDeger });
+            } else {
+              row.push({ tip: "bos", metin: tlBicimle(u.payBedeli) });
+            }
+          }
+          u.satirlar.push(row);
         }
-      }
-
-      // Her kutuyu pay indeksine göre (dolu / boş / pasif) netleştir
-      let alinanPay = 0;
-      u.satirlar = [];
-      for (let s = 0; s < beklenenSatir; s++) {
-        const row = [];
-        for (let k = 0; k < 5; k++) {
-          const payNo = s * 5 + k + 1;
-          const hamDeger = (u.hamSatirlar[s] && u.hamSatirlar[s][k]) ? u.hamSatirlar[s][k].trim() : "";
-          if (payNo > u.paySayisi) {
-            row.push({ tip: "pasif", metin: "—" });
-          } else if (hamDeger && hamDeger !== "—" && hamDeger !== "-") {
-            alinanPay++;
-            row.push({ tip: "dolu", metin: hamDeger });
+        u.alinanPay = alinanPay;
+        u.kalanPay = 0;
+        u.tamamlandi = false;
+        u.durumMetin = alinanPay === 0 ? "Destek Bekliyor" : `${alinanPay} ${u.birim} Alındı`;
+      } else {
+        const beklenenSatir = Math.max(1, Math.ceil(u.paySayisi / 5));
+        while (u.hamSatirlar.length < beklenenSatir) {
+          const sonSatir = u.hamSatirlar[u.hamSatirlar.length - 1];
+          const sonSatirPasifIceriyor = u.hamSatirlar.length > 1 && sonSatir.some(c => c === "—");
+          if (sonSatirPasifIceriyor) {
+            u.hamSatirlar.splice(u.hamSatirlar.length - 1, 0, ["", "", "", "", ""]);
           } else {
-            row.push({ tip: "bos", metin: "Boş" });
+            u.hamSatirlar.push(["", "", "", "", ""]);
           }
         }
-        u.satirlar.push(row);
-      }
 
-      u.alinanPay = alinanPay;
-      u.kalanPay = Math.max(0, u.paySayisi - alinanPay);
-      u.tamamlandi = u.kalanPay === 0;
-      u.durumMetin = u.tamamlandi ? "Tamamlandı ✓" : `${u.kalanPay} Pay Kaldı`;
+        let alinanPay = 0;
+        u.satirlar = [];
+        for (let s = 0; s < beklenenSatir; s++) {
+          const row = [];
+          for (let k = 0; k < 5; k++) {
+            const payNo = s * 5 + k + 1;
+            const hamDeger = (u.hamSatirlar[s] && u.hamSatirlar[s][k]) ? u.hamSatirlar[s][k].trim() : "";
+            if (payNo > u.paySayisi) {
+              row.push({ tip: "pasif", metin: "—" });
+            } else if (hamDeger && hamDeger !== "—" && hamDeger !== "-") {
+              alinanPay++;
+              row.push({ tip: "dolu", metin: hamDeger });
+            } else {
+              row.push({ tip: "bos", metin: tlBicimle(u.payBedeli) });
+            }
+          }
+          u.satirlar.push(row);
+        }
+
+        u.alinanPay = alinanPay;
+        u.kalanPay = Math.max(0, u.paySayisi - alinanPay);
+        u.tamamlandi = u.kalanPay === 0;
+        u.durumMetin = u.tamamlandi ? "Tamamlandı ✓" : `${u.kalanPay} Hisse Kaldı`;
+      }
     }
 
     return urunler;
@@ -656,13 +740,28 @@
     const govde = document.getElementById("tablo-govde");
     govde.innerHTML = "";
 
-    let toplamHedef = 0, toplamToplanan = 0, toplamPay = 0, toplamAlinanPay = 0;
+    let hisseliHedef = 0, hisseliToplanan = 0, hisseliToplamPay = 0, hisseliAlinan = 0;
+    let acikToplanan = 0, acikAlinan = 0;
+    let acikBolumCizildi = false;
 
     urunler.forEach((u, uIdx) => {
-      toplamHedef += u.toplamBedel;
-      toplamToplanan += u.alinanPay * u.payBedeli;
-      toplamPay += u.paySayisi;
-      toplamAlinanPay += u.alinanPay;
+      if (u.acikMod && !acikBolumCizildi) {
+        acikBolumCizildi = true;
+        const trDiv = document.createElement("tr");
+        trDiv.className = "bolum-ayirici";
+        trDiv.innerHTML = `<td colspan="8">ADET / ÇUVAL BAZLI AÇIK DESTEKLER (Hisse Yok — Vermek İstediğiniz Kadar)</td>`;
+        govde.appendChild(trDiv);
+      }
+
+      if (u.acikMod) {
+        acikAlinan += u.alinanPay;
+        acikToplanan += u.alinanPay * u.payBedeli;
+      } else {
+        hisseliHedef += u.toplamBedel;
+        hisseliToplanan += u.alinanPay * u.payBedeli;
+        hisseliToplamPay += u.paySayisi;
+        hisseliAlinan += u.alinanPay;
+      }
 
       const satirSayisi = u.satirlar.length;
       const grupSinifi = (uIdx % 2 === 0) ? "grup-tek" : "grup-cift";
@@ -675,16 +774,26 @@
           const tdUrun = document.createElement("td");
           tdUrun.className = "urun-ad";
           tdUrun.rowSpan = satirSayisi;
-          tdUrun.innerHTML = `${kacisHtml(u.ad)}<span class="urun-toplam-alt">Toplam: ${tlBicimle(u.toplamBedel)}</span>`;
+          const altEtiket = u.acikMod
+            ? "Vermek istediğiniz kadar"
+            : `Toplam: ${tlBicimle(u.toplamBedel)}`;
+          tdUrun.innerHTML = `${kacisHtml(u.ad)}<span class="urun-toplam-alt">${altEtiket}</span>`;
 
           const tdBedel = document.createElement("td");
           tdBedel.className = "pay-bedel";
           tdBedel.rowSpan = satirSayisi;
-          tdBedel.innerHTML = `<strong>${tlBicimle(u.payBedeli)}</strong><br><small>(${u.paySayisi} Pay)</small>`;
+          const payAlt = u.acikMod
+            ? `(1 ${u.birim} / Açık)`
+            : `(${u.paySayisi} Hisse)`;
+          tdBedel.innerHTML = `<strong>${tlBicimle(u.payBedeli)}</strong><br><small>${payAlt}</small>`;
 
           const tdDurum = document.createElement("td");
           tdDurum.rowSpan = satirSayisi;
-          tdDurum.className = u.tamamlandi ? "durum-tamam" : "durum-kalan";
+          if (u.acikMod) {
+            tdDurum.className = u.alinanPay > 0 ? "durum-tamam" : "durum-acik";
+          } else {
+            tdDurum.className = u.tamamlandi ? "durum-tamam" : "durum-kalan";
+          }
           tdDurum.textContent = u.durumMetin;
 
           tr.append(tdUrun, tdBedel, tdDurum);
@@ -700,7 +809,7 @@
             td.textContent = "✅ " + hucre.metin;
           } else {
             td.className = "pay-kutu pay-bos";
-            td.textContent = "Boş";
+            td.textContent = hucre.metin;
           }
           tr.appendChild(td);
         });
@@ -709,33 +818,47 @@
       });
     });
 
-    // Genel Toplam Satırı
-    const kalanPay = Math.max(0, toplamPay - toplamAlinanPay);
+    const toplamToplanan = hisseliToplanan + acikToplanan;
+    const hisseliKalan = Math.max(0, hisseliHedef - hisseliToplanan);
+    const hisseliKalanPay = Math.max(0, hisseliToplamPay - hisseliAlinan);
+    const oran = hisseliHedef > 0 ? (hisseliToplanan / hisseliHedef) * 100 : 0;
+    const oranMetin = "%" + oran.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+
     const trToplam = document.createElement("tr");
     trToplam.className = "genel-toplam-satir";
+    const ozetHucre = acikAlinan > 0
+      ? `Alınan: ${hisseliAlinan} Hisse + ${acikAlinan} Açık (${tlBicimle(toplamToplanan)}) &nbsp;|&nbsp; Kalan: ${tlBicimle(hisseliKalan)}`
+      : `Alınan: ${hisseliAlinan} Hisse (${tlBicimle(toplamToplanan)}) &nbsp;|&nbsp; Hisseli Kalan: ${tlBicimle(hisseliKalan)}`;
     trToplam.innerHTML = `
       <td style="text-align:left;padding-left:10px;">GENEL TOPLAM</td>
-      <td>${toplamPay} Pay</td>
-      <td>${kalanPay === 0 ? "Tamamlandı ✓" : kalanPay + " Pay Kaldı"}</td>
-      <td colspan="5">Alınan: ${toplamAlinanPay} Pay (${tlBicimle(toplamToplanan)}) &nbsp;|&nbsp; Kalan: ${tlBicimle(Math.max(0, toplamHedef - toplamToplanan))}</td>
+      <td>${hisseliToplamPay} Hisse</td>
+      <td>${hisseliKalanPay === 0 ? "Tamamlandı ✓" : hisseliKalanPay + " Hisse Kaldı"}</td>
+      <td colspan="5">${ozetHucre}</td>
     `;
     govde.appendChild(trToplam);
 
-    const kalanBedel = Math.max(0, toplamHedef - toplamToplanan);
-    const oran = toplamHedef > 0 ? (toplamToplanan / toplamHedef) * 100 : 0;
-    const oranMetin = "%" + oran.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
-
-    document.getElementById("kpi-hedef").textContent = tlBicimle(toplamHedef);
+    document.getElementById("kpi-hedef").textContent = tlBicimle(hisseliHedef);
     document.getElementById("kpi-toplanan").textContent = tlBicimle(toplamToplanan);
-    document.getElementById("kpi-kalan").textContent = tlBicimle(kalanBedel);
+    document.getElementById("kpi-kalan").textContent = tlBicimle(hisseliKalan);
     document.getElementById("kpi-oran").textContent = oranMetin;
 
-    document.getElementById("ilerleme-metin").textContent = `Pay Doluluk Durumu: ${toplamAlinanPay} / ${toplamPay} Pay Alındı`;
+    const ilerlemeMetni = acikAlinan > 0
+      ? `Hisseli Doluluk: ${hisseliAlinan} / ${hisseliToplamPay} Hisse • +${acikAlinan} Açık Destek`
+      : `Hisseli Doluluk: ${hisseliAlinan} / ${hisseliToplamPay} Hisse Alındı`;
+    document.getElementById("ilerleme-metin").textContent = ilerlemeMetni;
     document.getElementById("ilerleme-yuzde").textContent = oranMetin;
     document.getElementById("ilerleme-dolgu").style.width = Math.min(100, oran).toFixed(1) + "%";
 
     sonUrunler = urunler;
-    sonOzet = { hedef: toplamHedef, toplanan: toplamToplanan, kalan: kalanBedel, oran, alinanPay: toplamAlinanPay, toplamPay };
+    sonOzet = {
+      hisseliHedef,
+      toplamToplanan,
+      hisseliKalan,
+      oran,
+      hisseliAlinan,
+      hisseliToplamPay,
+      acikAlinan
+    };
   }
 
   function kacisHtml(str) {
@@ -752,9 +875,13 @@
         sonuc = await fetchGvizJsonp();
       } else {
         try {
-          sonuc = await fetchExportCsv();
+          sonuc = await fetchCsvFromUrl(EXPORT_CSV_URL, "Canlı CSV");
         } catch (csvErr) {
-          sonuc = await fetchGvizJsonp();
+          try {
+            sonuc = await fetchCsvFromUrl(PUB_CSV_URL, "Yayınlı CSV");
+          } catch (pubErr) {
+            sonuc = await fetchGvizJsonp();
+          }
         }
       }
 
@@ -816,19 +943,35 @@
       "📌 *17-20 ARALIK KERMESİ MALZEME TEMİNİ*",
       "_“Sadaka vermekle mal eksilmez.” (Müslim)_",
       "",
-      `📊 *Durum:* ${sonOzet.alinanPay}/${sonOzet.toplamPay} Pay Alındı (%${sonOzet.oran.toLocaleString("tr-TR", { maximumFractionDigits: 1 })})`,
-      `💰 *Toplanan:* ${tlBicimle(sonOzet.toplanan)} | *Kalan:* ${tlBicimle(sonOzet.kalan)}`,
+      `📊 *Hisseli Durum:* ${sonOzet.hisseliAlinan}/${sonOzet.hisseliToplamPay} Hisse Alındı (%${sonOzet.oran.toLocaleString("tr-TR", { maximumFractionDigits: 1 })})`,
+      `💰 *Toplanan:* ${tlBicimle(sonOzet.toplamToplanan)} | *Hisseli Kalan:* ${tlBicimle(sonOzet.hisseliKalan)}`,
       ""
     ];
 
-    sonUrunler.forEach(u => {
+    const hisseli = sonUrunler.filter(u => !u.acikMod);
+    const acik = sonUrunler.filter(u => u.acikMod);
+
+    hisseli.forEach(u => {
       const ikon = u.tamamlandi ? "✅" : "⏳";
       const bagiscilar = u.satirlar.flat().filter(h => h.tip === "dolu").map(h => h.metin);
-      satirlar.push(`${ikon} *${u.ad}* — ${tlBicimle(u.payBedeli)} / Pay (${u.alinanPay}/${u.paySayisi})`);
+      satirlar.push(`${ikon} *${u.ad}* — ${tlBicimle(u.payBedeli)} / Hisse (${u.alinanPay}/${u.paySayisi})`);
       if (bagiscilar.length) {
         satirlar.push(`   ↳ Katkı: ${bagiscilar.join(", ")}`);
       }
     });
+
+    if (acik.length) {
+      satirlar.push("");
+      satirlar.push("🧺 *AÇIK DESTEKLER (Vermek İstediğiniz Kadar)*");
+      acik.forEach(u => {
+        const ikon = u.alinanPay > 0 ? "✅" : "▫️";
+        const bagiscilar = u.satirlar.flat().filter(h => h.tip === "dolu").map(h => h.metin);
+        satirlar.push(`${ikon} *${u.ad}* — ${tlBicimle(u.payBedeli)} / ${u.birim} (${u.durumMetin})`);
+        if (bagiscilar.length) {
+          satirlar.push(`   ↳ Katkı: ${bagiscilar.join(", ")}`);
+        }
+      });
+    }
 
     satirlar.push("");
     satirlar.push("📞 *Katkı ve Rezervasyon:* 0531 988 11 84");

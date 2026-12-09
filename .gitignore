@@ -1,2 +1,4 @@
 build_afis.py
+build_excel.py
 *.zip
+*.xlsx
