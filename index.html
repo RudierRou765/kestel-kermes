@@ -420,9 +420,9 @@
   </div>
 
   <div class="ozet-bar">
-    <div class="ozet-kutu"><span>HİSSELİ HEDEF</span><strong id="kpi-hedef">222.000 ₺</strong></div>
+    <div class="ozet-kutu"><span>HİSSELİ HEDEF</span><strong id="kpi-hedef">417.000 ₺</strong></div>
     <div class="ozet-kutu vurgu-yesil"><span>TOPLANAN TOPLAM</span><strong id="kpi-toplanan">0 ₺</strong></div>
-    <div class="ozet-kutu vurgu-bordo"><span>HİSSELİ KALAN</span><strong id="kpi-kalan">222.000 ₺</strong></div>
+    <div class="ozet-kutu vurgu-bordo"><span>HİSSELİ KALAN</span><strong id="kpi-kalan">417.000 ₺</strong></div>
     <div class="ozet-kutu"><span>HİSSELİ DOLULUK</span><strong id="kpi-oran">%0</strong></div>
   </div>
 
@@ -648,10 +648,11 @@
           const toplamBedel = turkceSayiCoz(colB);
           const paySayisi = Math.max(1, parseInt(colC, 10) || 1);
           const payBedeli = turkceSayiCoz(colD) || (toplamBedel / paySayisi);
+          const tamKurban = colA.toLowerCase().includes("kurban") && payBedeli >= 10000;
           aktifUrun = {
             ad: colA,
             acikMod: false,
-            birim: "Hisse",
+            birim: tamKurban ? "Kurban" : "Hisse",
             toplamBedel: toplamBedel || (paySayisi * payBedeli),
             paySayisi,
             payBedeli,
@@ -729,7 +730,9 @@
         u.alinanPay = alinanPay;
         u.kalanPay = Math.max(0, u.paySayisi - alinanPay);
         u.tamamlandi = u.kalanPay === 0;
-        u.durumMetin = u.tamamlandi ? "Tamamlandı ✓" : `${u.kalanPay} Hisse Kaldı`;
+        u.durumMetin = u.tamamlandi
+          ? "Tamamlandı ✓"
+          : (u.birim === "Kurban" ? `${u.kalanPay} Kurban Kaldı` : `${u.kalanPay} Hisse Kaldı`);
       }
     }
 
@@ -784,7 +787,7 @@
           tdBedel.rowSpan = satirSayisi;
           const payAlt = u.acikMod
             ? `(1 ${u.birim} / Açık)`
-            : `(${u.paySayisi} Hisse)`;
+            : (u.birim === "Kurban" ? `(${u.paySayisi} Adet)` : `(${u.paySayisi} Hisse)`);
           tdBedel.innerHTML = `<strong>${tlBicimle(u.payBedeli)}</strong><br><small>${payAlt}</small>`;
 
           const tdDurum = document.createElement("td");
@@ -954,7 +957,7 @@
     hisseli.forEach(u => {
       const ikon = u.tamamlandi ? "✅" : "⏳";
       const bagiscilar = u.satirlar.flat().filter(h => h.tip === "dolu").map(h => h.metin);
-      satirlar.push(`${ikon} *${u.ad}* — ${tlBicimle(u.payBedeli)} / Hisse (${u.alinanPay}/${u.paySayisi})`);
+      satirlar.push(`${ikon} *${u.ad}* — ${tlBicimle(u.payBedeli)} / ${u.birim} (${u.alinanPay}/${u.paySayisi})`);
       if (bagiscilar.length) {
         satirlar.push(`   ↳ Katkı: ${bagiscilar.join(", ")}`);
       }
